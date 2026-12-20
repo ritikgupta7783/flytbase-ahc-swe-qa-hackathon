@@ -1,4 +1,4 @@
-﻿import { chromium } from 'playwright';
+import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -62,13 +62,28 @@ try {
     return 'Cockpit and Incident Response panel visible';
   });
 
-  await check('Socket connection is healthy', async () => {
-    await owner.waitForFunction(() => {
-      const status = document.querySelector('[data-testid="socket-status"]');
-      return status?.textContent?.trim() === 'socket connected';
-    }, null, { timeout: 8000 });
+  await check('Socket connection remains healthy', async () => {
+    const selector = '[data-testid="socket-status"]';
 
-    return 'Cockpit visibly reports socket connected';
+    await owner.waitForFunction((s) => {
+      return document.querySelector(s)?.textContent?.trim() === 'socket connected';
+    }, selector, { timeout: 8000 });
+
+    const started = Date.now();
+    let observations = 0;
+
+    while (Date.now() - started < 5000) {
+      const status = (await owner.locator(selector).textContent())?.trim();
+      observations++;
+
+      if (status !== 'socket connected') {
+        throw new Error('Socket lost connection: ' + status);
+      }
+
+      await owner.waitForTimeout(250);
+    }
+
+    return 'Socket remained connected for 5 seconds; observations: ' + observations;
   });
   await check('Owner starts an incident', async () => {
     const ownerInputs = owner.locator('section').filter({ hasText: 'Incident Response' }).locator('input');
