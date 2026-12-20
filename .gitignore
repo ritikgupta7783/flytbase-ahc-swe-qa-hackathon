@@ -3,3 +3,12 @@ dist
 .env
 *.log
 .DS_Store
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.env
+.env.*
+!.env.example
+qa-agent/reports/
+coverage/

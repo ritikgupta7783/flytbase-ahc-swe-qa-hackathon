@@ -1,4 +1,5 @@
-import { createServer } from 'node:http';
+﻿import { createServer } from 'node:http';
+import { createIncidentRouter } from './incidents/router.js';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import cors from 'cors';
@@ -92,6 +93,7 @@ export function createApp(opts: AppOptions) {
   });
 
   app.use('/api/control', controlRouter(sim, video, faults));
+  app.use('/api/incidents', createIncidentRouter(hub.publish));
 
   app.get('/dashboard', (_req, res) => res.sendFile(join(publicDir, 'dashboard.html')));
   app.use('/dashboard', express.static(publicDir));
@@ -99,3 +101,4 @@ export function createApp(opts: AppOptions) {
 
   return { app, httpServer, io: hub.io, publish: hub.publish, sim, video, retained, faults };
 }
+

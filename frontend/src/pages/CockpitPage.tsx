@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from 'react';
+﻿import { Suspense, lazy, useEffect } from 'react';
 import { DEVICES_TOPIC } from '@cockpit/protocol';
 import type { DeviceInfo } from '@cockpit/protocol';
 import { apiFetch } from '../api/client';
@@ -11,6 +11,7 @@ import { DeviceList } from '../components/DeviceList';
 import { SocketBadge } from '../components/SocketBadge';
 import { TelemetryPanel } from '../components/TelemetryPanel';
 import { VideoTile } from '../components/VideoTile';
+import { IncidentPanel } from '../components/IncidentPanel';
 
 const CesiumMap = lazy(() => import('../components/CesiumMap').then((m) => ({ default: m.CesiumMap })));
 
@@ -43,16 +44,17 @@ export function CockpitPage() {
         <div className="top-right">
           <SocketBadge />
           <a className="dashboard-link" href={`${config.apiUrl}/dashboard`} target="_blank" rel="noreferrer">
-            Control panel →
+            Control panel â†’
           </a>
         </div>
       </header>
       <aside className="cockpit-left">
         <DeviceList />
         <TelemetryPanel />
+        <IncidentPanel />
       </aside>
       <main className="cockpit-map">
-        <Suspense fallback={<div className="map-loading">Loading map…</div>}>
+        <Suspense fallback={<div className="map-loading">Loading mapâ€¦</div>}>
           <CesiumMap />
         </Suspense>
         <VideoTile />
@@ -61,3 +63,4 @@ export function CockpitPage() {
     </div>
   );
 }
+

@@ -1,5 +1,5 @@
 # Build context is the repository root (workspaces need protocol/).
-FROM node:20-alpine AS deps
+FROM node:20-bookworm-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY protocol/package.json protocol/
